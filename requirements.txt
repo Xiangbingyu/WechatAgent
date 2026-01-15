@@ -1,0 +1,6 @@
+pypandoc
+crewai
+zai-sdk
+langgraph
+langchain
+langchain_community

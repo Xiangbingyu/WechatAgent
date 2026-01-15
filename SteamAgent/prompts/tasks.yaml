@@ -1,0 +1,25 @@
+收集Steam游戏信息:
+  description: "从Steam官网收集指定游戏的详细信息，包括游戏标题、描述、标签、价格、评分、发布日期、开发商、发行商等，并获取游戏截图和封面图片的URL。请使用固定的Steam页面URL: https://store.steampowered.com/app/588650/Dead_Cells 注意：不要在URL中添加任何引号或反引号。"
+  expected_output: 包含游戏详细信息的字典，包括标题、描述、标签、价格、评分、发布日期、开发商、发行商等，以及图片URL列表
+  agent: info_collector
+
+整理游戏信息:
+  description: 将收集到的游戏信息转换为结构化的Markdown文档，并将图片资源下载到本地指定目录
+  expected_output: 一个结构化的Markdown文档，包含游戏的完整信息和图片链接，以及下载到本地的图片文件
+  agent: info_organizer
+  context:
+    - collect_steam_game_info
+
+撰写游戏评测:
+  description: 基于收集到的游戏信息，撰写一篇专业、吸引人的游戏评测文章，分析游戏的玩法、画面、音效、剧情等各个方面
+  expected_output: 一篇完整的游戏评测文章，包含游戏介绍、玩法分析、优缺点评价、总结推荐等内容
+  agent: article_writer
+  context:
+    - organize_game_info
+
+转换为HTML文档:
+  description: 将游戏评测文章转换为适合使用pypandoc转换为docx格式的HTML文档，确保格式正确、结构清晰
+  expected_output: 一个格式规范的HTML文档，包含完整的游戏评测内容，可以直接使用pypandoc转换为docx文件
+  agent: html_formatter
+  context:
+    - write_game_review
